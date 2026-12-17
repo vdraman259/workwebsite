@@ -214,8 +214,8 @@ const T=await import('./node_modules/three/build/three.module.min.js')
 const {plushHead}=await import('./plush.js')
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(40,1,.1,60)
 camera.position.z=10
-const renderer=new T.WebGLRenderer({alpha:true,antialias:false})
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))
+const renderer=new T.WebGLRenderer({alpha:true,antialias:false,powerPreference:'low-power'})
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.25))
 renderer.domElement.setAttribute('aria-hidden','true')
 stage.prepend(renderer.domElement)
 const group=()=>new T.Group(),world=group()
@@ -419,16 +419,19 @@ render=()=>{
 }
 addEventListener('resize',resize)
 resize()
-let lastFrame=performance.now(),slowFrames=0
+let lastFrame=performance.now(),slowFrames=0,lastRender=0
 loopReady=true
 renderer.setAnimationLoop(now=>{
  if(reduced.matches)return
  const delta=Math.max(0,(now-lastFrame)/1000)
  lastFrame=now
+ // Cap at ~30fps: halves main-thread rendering work while keeping motion smooth.
+ if(now-lastRender<33)return
+ lastRender=now
  // Drop supersampling on constrained GPUs before sacrificing scroll responsiveness.
  if(document.visibilityState==='visible'&&renderer.getPixelRatio()>1){
   slowFrames=delta>.035?slowFrames+1:0
-  if(slowFrames>=8){
+  if(slowFrames>=3){
    renderer.setPixelRatio(1)
    sky.material.uniforms.ratio.value=1
   }
