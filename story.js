@@ -22,7 +22,7 @@ const pathTarget=pathMotion(2,2+extra)
 const flight=document.querySelector('#flight')
 window.travelTo=i=>seek(2+i)
 addEventListener('keydown',event=>{
- if(event.altKey||event.metaKey||event.ctrlKey)return
+ if(event.altKey||event.metaKey||event.ctrlKey||document.querySelector('dialog[open]'))return
  if(active===2&&['ArrowLeft','ArrowRight'].includes(event.key)){
   event.preventDefault()
   seek(2+beat+(event.key==='ArrowLeft'?-1:1))
@@ -156,6 +156,7 @@ function syncChapter(){
   article.innerHTML=i===0?opening:i===last?`<h1>${title} <i>${italic}</i></h1>`:`<h1>${title}<br><i>${italic}</i></h1><p>${body}</p>`
   if(i===0){
     const explore=article.querySelector('a')
+    explore.href='#selected-work'
     explore.onclick=event=>{
      if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
      event.preventDefault()
@@ -208,10 +209,9 @@ preference.addEventListener('change',()=>setMotion(preference.matches))
 flight.addEventListener('load',update)
 setMotion(preference.matches)
 if(previews.dataset.preview||location.hash==='#selected-work')openSelectedWork()
-start().catch(()=>{still.hidden=false})
+start().catch(()=>{sceneFallback()})
 async function start(){
-const T=await import('./node_modules/three/build/three.module.min.js')
-const {plushHead}=await import('./plush.js')
+const [T,{plushHead}]=await Promise.all([import('./node_modules/three/build/three.module.min.js'),import('./plush.js')])
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(40,1,.1,60)
 camera.position.z=10
 const renderer=new T.WebGLRenderer({alpha:true,antialias:false,powerPreference:'low-power'})
@@ -415,18 +415,22 @@ render=()=>{
   creature.rotation.y=T.MathUtils.lerp(creature.rotation.y,hero.lookX*.32,heroWeight)-.21*glance
   creature.rotation.z=T.MathUtils.lerp(creature.rotation.z,hero.tilt,heroWeight)+.12*glance
  }
- renderer.render(scene,camera)
+  renderer.render(scene,camera)
+  if(firstFrame){
+   firstFrame=false
+   document.getElementById('arrival')?.remove()
+  }
 }
+let firstFrame=true
 addEventListener('resize',resize)
 resize()
-let lastFrame=performance.now(),slowFrames=0,lastRender=0
+let lastRender=performance.now(),slowFrames=0
 loopReady=true
 renderer.setAnimationLoop(now=>{
  if(reduced.matches)return
- const delta=Math.max(0,(now-lastFrame)/1000)
- lastFrame=now
  // Cap at ~30fps: halves main-thread rendering work while keeping motion smooth.
  if(now-lastRender<33)return
+ const delta=(now-lastRender)/1000
  lastRender=now
  // Drop supersampling on constrained GPUs before sacrificing scroll responsiveness.
  if(document.visibilityState==='visible'&&renderer.getPixelRatio()>1){

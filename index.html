@@ -2,6 +2,8 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="modulepreload" href="./node_modules/three/build/three.module.min.js">
+<link rel="modulepreload" href="./node_modules/three/build/three.core.min.js">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%232f6bff'/%3E%3Ccircle cx='24' cy='29' r='5' fill='%2308113a'/%3E%3Ccircle cx='41' cy='29' r='5' fill='%2308113a'/%3E%3C/svg%3E">
 <meta name="description" content="Raman Namboodiripad writes about technology, designs digital experiences and builds AI tools that help teams create, organize and share knowledge.">
 <meta property="og:type" content="website">
@@ -10,7 +12,7 @@
 <meta property="og:url" content="https://heyraman.com/">
 <title>Raman Namboodiripad · Content strategy &amp; applied AI</title>
 <script>
-const workURL=['heyraman.com','www.heyraman.com'].includes(location.hostname)?'https://work.heyraman.com/':'work.html'
+const workURL='work.html'
 if(location.hostname==='work.heyraman.com'||/^#(onboarding|ai-editor|knowledge-architecture|process-mining|engineering-stories|buyer-research)$/.test(location.hash))location.replace(workURL+location.search+location.hash)
 </script>
 <style>
@@ -151,13 +153,21 @@ header nav>*::after{bottom:5px}
  header{top:1svh}
  footer{bottom:0;font-size:13px}
 }
+#arrival{position:absolute;left:74%;top:49%;transform:translate(-50%,-50%);text-align:center;color:#c2c8dd;font:14px Arial;pointer-events:none}
+#arrival::before{content:'';display:block;width:68px;height:65px;border-radius:53% 47% 50% 46%;margin:0 auto 20px;background:radial-gradient(circle at 38% 47%,#071130 7%,white 8% 10%,transparent 11%),radial-gradient(circle at 63% 47%,#071130 7%,white 8% 10%,transparent 11%),radial-gradient(circle at 40% 30%,#699eff,#204eea 65%,#122c99);box-shadow:0 0 38px #376aff66}
+#stage:has(:is(.career,.finale)) #arrival{display:none}
+@media(max-width:680px) and (min-height:511px){#arrival{left:50%;top:27%}}
+@media(prefers-reduced-motion:no-preference){
+ #stage:not(.paused) #arrival:not(.fallback)::before{animation:wake-up 1.25s ease-in-out infinite alternate}
+ @keyframes wake-up{to{transform:translateY(-7px) rotate(-7deg)}}
+}
 </style>
 <link rel="stylesheet" href="showcase.css?v=selected">
 <header><a href="./" class="name" aria-label="Raman Namboodiripad"><span>R<b>aman&nbsp;</b></span><span>N<b>amboodiripad</b></span></a><nav aria-label="Main">
 <button id="home" aria-label="Home"><span><b data-label="Home">Home</b></span></button>
 <button id="journey" aria-label="My path"><span><b data-label="My path">My path</b></span></button>
 <button id="work" aria-label="Selected work"><span><b data-label="Selected work">Selected work</b></span></button>
-<a id="contact" href="https://x.com/r_namboodiripad" aria-label="Contact on X"><span><b data-label="Contact">Contact</b></span></a>
+<a id="contact" data-contact href="mailto:vdraman259@gmail.com"><span><b data-label="Contact">Contact</b></span></a>
 </nav></header>
 <main><div id="stage">
 <iframe id="flight" title="Career timeline" src="timeline.html?embedded&v=path5" inert></iframe>
@@ -166,7 +176,8 @@ header nav>*::after{bottom:5px}
 <h1>Some problems need better words.<br><i>Others need better systems.</i></h1>
 <p>I’m Raman. I work with both.</p>
 <p>I write stories about technology, design digital experiences and build AI tools that help teams create, organize and share knowledge.</p>
-<a href="#selected-work">Explore my work</a>
+<a href="work.html">Selected work</a>
+<a href="work.html" style="margin-left:1.25em">Full portfolio</a>
 </article>
 <div id="previews" role="region" aria-label="Selected work" tabindex="-1" hidden>
 <div class="poster-frame">
@@ -213,6 +224,16 @@ header nav>*::after{bottom:5px}
 <div class="actions"><a id="allWork" href="work.html">Explore all work</a></div>
 </div>
 <div id="still" hidden></div>
+<div id="arrival" role="status">Loading scene…</div>
+<script>
+function sceneFallback(){
+ const loader=document.getElementById('arrival')
+ if(!loader)return
+ loader.classList.add('fallback')
+ loader.textContent=''
+}
+setTimeout(sceneFallback,8000)
+</script>
 </div></main>
 <footer><button id="next">Scroll to explore</button>
 <div id="playback">
@@ -221,5 +242,6 @@ header nav>*::after{bottom:5px}
 <svg viewBox="0 0 16 16" aria-hidden="true"><path class="pause" d="M3 2h3v12H3zM10 2h3v12h-3z"/><path class="play" d="M3 1l11 7-11 7z"/></svg>
 </button></div>
 <nav id="steps" aria-label="Story"></nav></footer>
-<script type="module" src="story.js?v=selected"></script>
+<script type="module" src="story.js?v=arrival"></script>
+<script type="module" src="contact.mjs"></script>
 </html>

@@ -1,6 +1,16 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {collection,recommend,changedFacts,views,library} from './library.mjs'
+import {collection,recommend,changedFacts,views,library,suggestLens,applicationLink} from './library.mjs'
+
+test('suggests a combined lens for matched roles',()=>{
+ const matched=recommend('AI agents and knowledge architecture').filter(r=>r.hits.length)
+ assert.equal(suggestLens(matched),'ai-systems')
+ assert.equal(suggestLens([]),'all')
+})
+test('application links preserve selection order and omit private fields',()=>{
+ const url=applicationLink('https://heyraman.com/curate.html','?job=private&lens=creative&picks=engineering-stories,process-mining','abc')
+ assert.equal(url,'https://heyraman.com/work.html?lens=creative&picks=engineering-stories%2Cprocess-mining&ref=abc')
+})
 
 test('all lens combinations lead to valid, distinct case studies',()=>{
  assert.equal(Object.keys(views).length,7)

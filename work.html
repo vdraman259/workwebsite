@@ -7,7 +7,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Raman Namboodiripad · Selected work">
 <meta property="og:description" content="AI tools with guardrails, knowledge systems and customer journeys — selected professional work.">
-<meta property="og:url" content="https://work.heyraman.com/">
+<meta property="og:url" content="https://heyraman.com/work.html">
 <title>Raman Namboodiripad · Content strategy, architecture &amp; applied AI</title>
 <style>
 *{box-sizing:border-box}
@@ -77,7 +77,9 @@ header strong.compact span{max-width:0}
 header strong:hover span,header strong:focus span{max-width:10em}
 dialog{padding:0;width:min(880px,94vw);border-radius:12px;max-height:92svh}
 dialog nav{position:sticky;top:0;height:0;overflow:visible;justify-content:flex-end;padding:0}
-#closeCase{position:absolute;right:16px;top:16px;padding:10px 16px;border-radius:24px;background:#fafaf8;box-shadow:0 2px 10px #14276018}
+#closeCase,dialog nav [data-contact]{position:absolute;right:16px;top:16px;padding:10px 16px;border-radius:24px;background:#fafaf8;box-shadow:0 2px 10px #14276018}
+dialog:not(.case) nav [data-contact]{left:12px;right:auto}
+@media(max-width:550px){header strong span{display:none}dialog nav [data-contact]{top:9px;padding:8px 12px;font-size:12px}}
 .cover{width:100%;background:#e3e9ff;overflow:hidden}
 .story{padding:clamp(24px,6vw,76px);padding-top:clamp(26px,4vw,48px);max-width:790px;margin:auto}
 .story h2{margin:14px 0 32px}
@@ -178,7 +180,7 @@ header{padding-block:26px}
 @media(max-width:600px){.agent-example{grid-template-columns:1fr}.agent-picker button{font-size:15px;padding:10px 7px}}
 </style>
 <div>
-<header><a href="./" aria-label="Raman Namboodiripad home"><strong>R<span>aman&nbsp;</span>N<span>amboodiripad</span></strong></a><nav><a href="./">Home</a><button id="about">About</button><button id="music" aria-pressed="false">♫ Lo-fi</button></nav></header>
+<header><a href="./" aria-label="Raman Namboodiripad home"><strong>R<span>aman&nbsp;</span>N<span>amboodiripad</span></strong></a><nav><a href="./">Home</a><button id="about">About</button><a data-contact href="mailto:vdraman259@gmail.com">Contact</a><button id="music" aria-pressed="false">♫ Lo-fi</button></nav></header>
 <script>if(location.hostname==='work.heyraman.com')document.querySelectorAll('header a').forEach(a=>a.href='https://heyraman.com/')</script>
 <main>
 <section>
@@ -217,7 +219,7 @@ header{padding-block:26px}
 </main>
 <footer><span>India · <time></time> IST</span></footer>
 </div>
-<dialog aria-labelledby="storyTitle"><nav><button id="closeCase">Close ×</button></nav><div class="cover"></div><div class="story"><small id="company"></small><article></article></div></dialog>
+<dialog aria-labelledby="storyTitle"><nav><button id="closeCase">Close ×</button><a data-contact href="mailto:vdraman259@gmail.com">Contact</a></nav><div class="cover"></div><div class="story"><small id="company"></small><article></article></div></dialog>
 <script type="module">
 import {library,views,lenses,collection,changedFacts} from './library.mjs'
 import {mountAgents} from './agents.mjs'
@@ -232,11 +234,11 @@ const projects=[
 `An onboarding email needs more than a title. Someone reviewing a series needs to know which product it belongs to, who maintains it and whether customers still receive it.`,
 `I built a Confluence hub for seven products using five fields: product, type, owner, location and live status. The same structure worked across every onboarding series.`,
 `I also turned six recurring email problems into a playbook and a two-part course for more than 25 revenue marketers.`],
-['Explaining process mining','Soroco','Technical content strategy · #1 on Google in 2023',
+['Making complex technology accessible','Soroco','Search, website architecture & campaigns',
 `Two similar terms can hide a purchasing decision. In one comparison, I organized the differences between process mining and process discovery around what a reader needed to choose a tool.`,
 `I wrote a comparison around five differences between process mining and process discovery. The useful starting point for a reader is a question about their own work: what evidence do they have about how a process runs?`,
 `The comparison was one of 13 search-focused articles I published. I also reworked the website’s information architecture and UX copy. In 2023, Soroco ranked first on Google for “process mining.”`],
-['Telling engineering stories','Meesho','Writing about image optimization & load testing',
+['Building a tech employer brand','Meesho','Engineering stories, campaigns & developer communities',
 `What does it take to display millions of product images quickly? I worked with engineers to tell the story of Meesho’s move to WebP through the experience of someone waiting for a page to load.`,
 `For a second story, the deadline was a major sale. The engineering team needed to know how much traffic the servers could handle. I wrote about how they automated distributed load testing.`,
 `I published four stories on the engineering blog, spanning engineering, product and people. I also designed covers and edited videos. The engineering team owned the technical work. My job was to help readers see why it mattered.`],
@@ -424,7 +426,6 @@ function showStory(i){
   document.title=projects[i][0]+' · Raman Namboodiripad'
   const next=order[(order.indexOf(i)+1)%order.length]
   if(next!==i)$('article').insertAdjacentHTML('beforeend',`<a class="next" href="#${routes[next]}"><small>Next case study</small><br>${projects[next][0]} →</a>`)
-  $('article').insertAdjacentHTML('beforeend','<p><a href="https://x.com/r_namboodiripad">Talk to Raman on X</a></p>')
  }
  cover(i)
  $('article h2').id='storyTitle'
@@ -479,6 +480,18 @@ function openCase(i){
  <h3>${['Following the email trail','Drawing the line between copy and claims','One record, five questions','Starting with the reader’s decision','Finding the stakes'][i]}</h3>
  ${copy.map(text=>`<p>${text}</p>`).join('')}${exhibits[i]}
  <h3>${['What we fixed','What the writer controls','Beyond the index','The wider search strategy','My part in the work'][i]}</h3><p>${outcome}</p>`
+ if(i===3||i===4){
+  const heading=$('article h2')
+  heading.nextElementSibling.insertAdjacentHTML('beforebegin',i===4?
+   `<p>I worked with engineers and product teams to show prospective hires what they could work on at Meesho.</p>
+    <h3>Defining the employer brand</h3><p>I studied how other companies spoke to candidates, defined audience personas and developed a voice for Meesho’s hiring campaigns.</p>
+    <h3>Reaching developers</h3><p>I worked on developer outreach with Fishbowl, ReactDay Bangalore and The Product Folks. For the website launch, I wrote and designed ads for Twitter, LinkedIn and YouTube.</p>
+    <h3>Inside the engineering blog</h3>`:
+   `<p>I helped enterprise buyers understand Soroco’s technology, from their first search to a partner conversation.</p>
+    <h3>Website and partner portal</h3><p>I rebuilt the website’s information architecture and rewrote its UX copy. For the partner portal homepage, I created the wireframes and wrote the content. I also built a SharePoint knowledge site for marketing.</p>
+    <h3>Microsoft × Soroco</h3><p>I wrote the landing page, emails and social posts for a joint event, carrying the invitation from the first announcement through registration.</p>
+    <h3>Search and technical writing</h3><p>My articles covered generative AI, workflow automation and process intelligence. Here’s one example of how I approached a comparison.</p>`)
+ }
  if(i===0||i===4){
   const samples=i===0
    ?'<img src="proof/email.png" alt="AvaTax sign-in instructions"><figcaption>Original AvaTax onboarding email</figcaption>'
@@ -569,4 +582,5 @@ clock();setInterval(clock,10000)
 import {setupMusic} from './music.js'
 setupMusic($('#music'))
 </script>
+<script type="module" src="contact.mjs"></script>
 </html>

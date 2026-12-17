@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
 <title>Portfolio curator · Raman Namboodiripad</title>
 <style>
 *{box-sizing:border-box}
@@ -11,7 +12,10 @@ h1,h2{font:normal clamp(36px,6vw,72px)/1 Georgia;letter-spacing:-.04em;margin:32
 h2{font-size:28px}
 a,i,button{color:#254fe6}
 main{display:grid;grid-template-columns:1fr 1.25fr;gap:6vw}
-textarea,select,input[type=url]{border:1px solid #bfc9e0;padding:12px;background:white;display:block;width:100%;font:inherit;margin:8px 0 16px;color:inherit}
+textarea,select,input:not([type=checkbox]){border:1px solid #bfc9e0;padding:12px;background:white;display:block;width:100%;font:inherit;margin:8px 0 16px;color:inherit}
+#records>div{display:flex;flex-wrap:wrap;align-items:center;gap:12px;border-top:1px solid #ccd1dd;padding:12px 0}
+#records a{flex:1;min-width:160px;overflow-wrap:anywhere}
+#records select{width:auto;margin:0}
 button{cursor:pointer;border:1px solid #bfc9e0;padding:8px 12px;background:none;border-radius:22px;font:inherit}
 button:disabled{opacity:.34;cursor:default}
 button:not(:disabled):hover,#analyze{background:#254fe6;color:white}
@@ -40,21 +44,31 @@ input{accent-color:#254fe6}
 <small>Anyone with this link can view it and explore the full portfolio.</small>
 <input type="url" aria-label="Portfolio link" id="url" readonly>
 <button id="copy">Copy link</button><a id="preview" target="_blank" rel="noopener">Preview selection</a>
+<h2>Track an application</h2>
+<label>Company and role (private)<input id="role" maxlength="100" autocomplete="off"></label>
+<button id="save">Save unique link</button>
+<small>Save before copying. Only the selection and a random reference go in the link. Records stay in this browser until deleted or site data is cleared. No visitor tracking.</small>
+<p id="saved" role="status"></p>
 </section>
 </main>
+<h2>Applications</h2>
+<p id="totals" aria-live="polite"></p>
+<div id="records"></div>
 <script type="module">
-import {library,views,recommend} from './library.mjs'
+import {library,views,recommend,suggestLens,applicationLink} from './library.mjs'
 const $=id=>document.getElementById(id)
 const names={creative:'Creative',ai:'AI',systems:'Systems',all:'All work'}
 for(const key of Object.keys(views))$('lens').add(new Option(key.split('-').map(k=>names[k]).join(' + '),key))
-let rows=recommend(''),selected=new Set(views.all[1])
+let rows=views.all[1].map(i=>({i,hits:[]})),selected=new Set(views.all[1])
 function share(){
+ $('saved').textContent=''
  const url=new URL('work.html',location.href)
  const picks=rows.filter(row=>selected.has(row.i)).map(row=>library[row.i].slug)
  if($('lens').value!=='all')url.searchParams.set('lens',$('lens').value)
  url.searchParams.set('picks',picks.join(','))
  $('url').value=picks.length?url.href:''
  $('copy').disabled=$('preview').hidden=!picks.length
+ $('save').disabled=!picks.length
  $('copy').textContent='Copy link'
  $('preview').href=url.href
 }
@@ -87,6 +101,7 @@ function render(){
 $('analyze').onclick=()=>{
  rows=recommend($('job').value)
  const matches=rows.filter(row=>row.hits.length).slice(0,4)
+ $('lens').value=suggestLens(matches)
  selected=new Set(matches.map(row=>row.i))
  $('status').textContent=matches.length?`Suggested ${matches.length}. Check the matches and put your strongest example first.`:'No direct matches. Choose projects manually.'
  render()
@@ -97,5 +112,57 @@ $('copy').onclick=async()=>{
 }
 $('lens').onchange=share
 render()
+const key='raman-applications-v1'
+const stages=['Draft','Sent','Replied','Interview']
+let records=[]
+function list(){
+ const counts=stages.slice(1).map((stage,i)=>`${stage}: ${records.filter(r=>r.stage>i).length}`)
+ $('totals').textContent=`${records.length} saved · ${counts.join(' · ')}`
+ $('records').replaceChildren()
+ for(const row of records){
+  const group=document.createElement('div')
+  const link=document.createElement('a')
+  link.textContent=row.name+' · '+row.date
+  link.href=applicationLink(location.href,row.query,row.id)
+  link.target='_blank'
+  link.rel='noopener'
+  const status=document.createElement('select')
+  status.setAttribute('aria-label',`Status for ${row.name}`)
+  stages.forEach(stage=>status.add(new Option(stage)))
+  status.selectedIndex=row.stage
+  status.onchange=()=>store(records.map(r=>r===row?{...r,stage:status.selectedIndex}:r))
+  const copy=document.createElement('button')
+  copy.textContent='Copy link'
+  copy.onclick=async()=>{
+   try{await navigator.clipboard.writeText(link.href);copy.textContent='Copied!'}
+   catch{prompt('Copy portfolio link',link.href)}
+  }
+  const remove=document.createElement('button')
+  remove.textContent='Delete'
+  remove.onclick=()=>{if(confirm(`Delete ${row.name} from this browser?`))store(records.filter(r=>r!==row))}
+  group.append(link,status,copy,remove)
+  $('records').append(group)
+ }
+}
+function store(next){
+ try{localStorage.setItem(key,JSON.stringify(next))}
+ catch{$('saved').textContent='Could not save in this browser.';list();return false}
+ records=next
+ list()
+ return true
+}
+try{records=JSON.parse(localStorage.getItem(key)||'[]');list()}
+catch{$('save').disabled=true;$('totals').textContent='Application records unavailable.'}
+$('save').onclick=()=>{
+ const name=$('role').value.trim()
+ if(!name){$('role').focus();$('saved').textContent='Enter a company and role.';return}
+ const row={name,date:new Date().toLocaleDateString(),query:new URL($('url').value).search,id:crypto.randomUUID(),stage:0}
+ if(store([row,...records])){
+  $('preview').href=$('url').value=applicationLink(location.href,row.query,row.id)
+  $('copy').textContent='Copy link'
+  $('role').value=''
+  $('saved').textContent='Saved. Copy the unique link above.'
+ }
+}
 </script>
 </html>
