@@ -1,4 +1,4 @@
-import * as T from './node_modules/three/build/three.module.js'
+import * as T from './node_modules/three/build/three.module.min.js'
 
 // Half spacing, width, height, vertical offset, lid coverage, pupil radius.
 const faces=[

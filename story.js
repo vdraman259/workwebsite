@@ -210,7 +210,7 @@ setMotion(preference.matches)
 if(previews.dataset.preview||location.hash==='#selected-work')openSelectedWork()
 start().catch(()=>{still.hidden=false})
 async function start(){
-const T=await import('./node_modules/three/build/three.module.js')
+const T=await import('./node_modules/three/build/three.module.min.js')
 const {plushHead}=await import('./plush.js')
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(40,1,.1,60)
 camera.position.z=10

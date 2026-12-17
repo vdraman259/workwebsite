@@ -1,4 +1,4 @@
-import * as T from './node_modules/three/build/three.module.js'
+import * as T from './node_modules/three/build/three.module.min.js'
 import {plushHead} from './plush.js'
 import {RoundedBoxGeometry} from './node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js'
 
