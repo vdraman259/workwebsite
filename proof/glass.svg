@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+ <defs>
+  <radialGradient id="bg" cy=".67" r=".68"><stop stop-color="#669aff"/><stop offset=".45" stop-color="#1e45ba"/><stop offset="1" stop-color="#040824"/></radialGradient>
+  <linearGradient id="edge"><stop stop-color="#4359ee"/><stop offset=".13" stop-color="#93fafa"/><stop offset=".3" stop-color="#536af8"/><stop offset=".59" stop-color="#273296"/><stop offset=".85" stop-color="#c2eaff"/><stop offset="1" stop-color="#5260cb"/></linearGradient>
+  <linearGradient id="face" x2=".5" y2="1"><stop stop-color="#bbffff"/><stop offset=".25" stop-color="#5276f8"/><stop offset=".46" stop-color="#2337b3"/><stop offset=".8" stop-color="#081663"/><stop offset="1" stop-color="#55c6ff"/></linearGradient>
+  <filter id="blur" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="13"/></filter>
+ </defs>
+ <path fill="url(#bg)" d="M0 0H600V600H0z"/>
+ <g text-anchor="middle" fill="white" font-family="Arial,sans-serif">
+  <text x="300" y="48" font-size="17" letter-spacing="5">GLEAN / AI AGENTS</text>
+  <text font-size="62" letter-spacing="-3"><tspan x="300" y="119">What should AI</tspan><tspan x="300" y="180" font-weight="bold">leave alone?</tspan></text>
+ </g>
+ <ellipse cx="299" cy="536" rx="164" ry="14" fill="#80ebff" filter="url(#blur)"/>
+ <g transform="rotate(-10 300 390)">
+  <path d="M210 390V317a90 90 0 0 1 180 0V390" fill="none" stroke="url(#edge)" stroke-width="38"/>
+  <path d="M195 390V317a105 105 0 0 1 210 0V390" stroke="white" stroke-width="3" fill="none"/>
+  <rect x="161" y="342" width="302" height="163" rx="40" fill="url(#edge)" stroke="#c7fbff" stroke-width="2"/>
+  <rect x="139" y="327" width="303" height="163" rx="40" fill="url(#face)" stroke="#d2fdff" stroke-width="3"/>
+  <rect x="151" y="338" width="280" height="140" rx="32" stroke="#89eaff" stroke-width="2" fill="none"/>
+  <path d="M152 405Q150 338 185 338H394L152 445Z" fill="white" opacity=".12"/>
+  <text x="291" y="423" fill="white" font-family="Arial" font-weight="bold" font-size="40" text-anchor="middle">Friday, 5 PM</text>
+  <path fill="#fff" d="M398 279Q401 331 449 333Q400 335 398 390Q395 335 346 333Q395 330 398 279"/>
+ </g>
+</svg>

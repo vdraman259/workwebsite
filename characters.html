@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Character studies · Raman Namboodiripad</title>
+<style>
+*{box-sizing:border-box}
+body{background:#080a13;color:#f5f5f3;font:15px Arial,sans-serif;margin:0}
+body>div{width:min(91%,1160px);margin:auto}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding:26px 0 12px}
+h1{font:normal clamp(32px,4vw,56px)/1 Georgia;letter-spacing:-.04em;margin:0}
+i,a{color:#a0baff}
+a{text-decoration:none}
+nav{color:#b8c1db;margin:12px 0 22px;font-size:14px}
+button{color:inherit;background:transparent;cursor:pointer;border:none;font:inherit}
+nav button{padding:8px 12px;border-radius:20px}
+nav button[aria-pressed=true]{background:#273557;color:white}
+main{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.model{position:relative;background:radial-gradient(ellipse at 50% 40%,#26345d,#10162b 73%);border:1px solid #25304a;border-radius:16px;padding:0;overflow:hidden}
+.model:hover,.model[aria-pressed=true]{border-color:#97b8ff}
+.view{display:block;height:clamp(156px,27vh,300px)}
+.label{display:block;font:23px Georgia;text-align:left;padding:0 18px 15px}
+small{font:12px monospace;color:#b6c7f2;margin-right:12px}
+.model[aria-pressed=true] .label:after{content:'✓';float:right;color:#b6c7f2}
+canvas{position:fixed;inset:0;pointer-events:none}
+footer{margin:18px 0 30px;color:#b8c1db}
+#compare{background:#e7edff;color:#141a2d;padding:12px 18px;border-radius:24px}
+#compare:disabled{opacity:.45;cursor:default}
+main.compare{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.compare .view{height:54vh}
+:focus-visible{outline:2px solid #fff}
+@media(max-width:820px){main{grid-template-columns:repeat(2,1fr)}.view{height:22vw;min-height:148px}.label{font-size:19px;padding:0 10px 12px}small{margin-right:6px}.compare .view{height:35vh}}
+@media(max-width:600px){nav{align-items:start;flex-direction:column}header a{font-size:13px}.compare{display:flex;flex-direction:column}footer{font-size:13px}#compare{flex-shrink:0}}
+.hybrid .view{height:clamp(240px,44vh,480px)}
+.hybrid .model:nth-child(2){background:radial-gradient(ellipse at 50% 45%,#344c85,#10172e 76%)}
+#looks{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:18px auto}
+#looks button{padding:10px 15px;border:1px solid #42517a;border-radius:22px}
+#looks button[aria-pressed=true]{background:#dce6ff;color:#111933}
+@media(max-width:820px){.hybrid main{grid-template-columns:repeat(3,1fr)}.hybrid .view{height:29vw;min-height:0}}
+@media(max-width:600px){.hybrid main{grid-template-columns:1fr 1fr}.hybrid .model:nth-child(2){grid-column:1/-1;grid-row:1}.hybrid .model:nth-child(2) .view{height:32vh}.hybrid .view{height:36vw}.hybrid main.compare{display:flex}.hybrid #looks button{font-size:13px;padding:8px}}
+.trait{display:block;color:#bcc9e7;text-align:left;padding:0 18px 14px;font-size:13px}
+.model:has(.trait) .label{padding-bottom:5px}
+.model:has(.trait) .view{height:clamp(155px,24vh,290px)}
+@media(max-width:600px){.trait{padding-left:10px;font-size:11px}.model:has(.trait) .label{font-size:16px}.model:has(.trait) .view{height:38vw}}
+</style>
+<div>
+<header><h1>Character <i>studies.</i></h1><nav><a href="?orbit">Orbit variations</a><a href="./">Homepage</a></nav></header>
+<nav>Move your cursor to catch their eye.<div id="moods"><button aria-pressed="true">Curious</button><button>Surprised</button><button>Happy</button></div></nav>
+<main></main>
+<footer><span id="note">Pick up to three favorites.</span><button id="compare" disabled>View picks</button></footer>
+</div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module" src="characters.js"></script>
+</html>

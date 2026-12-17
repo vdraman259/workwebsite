@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+ <path fill="#f5eedc" d="M0 0H600V600H0z"/>
+ <g fill="#171723" font-family="Arial,sans-serif">
+  <text x="38" y="54" font-size="20" letter-spacing="3">GLEAN / AI AGENTS</text>
+  <path stroke="#171723" stroke-width="2" d="M38 74H562"/>
+  <text font-size="112" letter-spacing="-7" font-weight="bold">
+   <tspan x="31" y="181">What</tspan><tspan x="31" y="280">should AI</tspan>
+   <tspan x="31" y="385" font-family="Georgia,serif" font-style="italic" font-weight="normal" font-size="106" letter-spacing="-6">leave alone?</tspan>
+  </text>
+  <text x="40" y="473" font-family="Georgia,serif" font-size="37">Please be advised that</text>
+  <text x="40" y="530" font-family="Georgia,serif" font-size="37">you must submit by Friday.</text>
+ </g>
+ <g fill="none" stroke="#e03520" stroke-linecap="round">
+  <path stroke-width="6" d="M32 468L380 455 46 459"/>
+  <path stroke-width="5" d="M501 491C460 475 342 498 359 535S533 549 511 507C499 484 420 485 379 502"/>
+  <path stroke-width="9" d="M402 142L432 169 506 101"/>
+ </g>
+</svg>
