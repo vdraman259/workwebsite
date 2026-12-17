@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From code to content systems · Raman Namboodiripad</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--blue:#9bb9ff;--paper:#f4f5fb}
+body{margin:0;background:#060916;color:var(--paper);font:15px Arial,sans-serif}
+main{height:560svh}
+#stage{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
+#sky,#front{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#traveller{position:absolute;top:0;left:0;pointer-events:none;will-change:transform}
+header,footer{position:absolute;left:5vw;right:5vw;display:flex;align-items:center;justify-content:space-between;z-index:4}
+header{top:4vh}
+a,button{color:inherit;background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:none}
+a:hover,button:hover{color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:5px}
+header a:first-child{font:bold 21px Arial;letter-spacing:-1px}
+header span,#count,.date{font:12px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase}
+header span{position:absolute;left:50%;transform:translateX(-50%);color:#b9c6e4}
+#copy{position:absolute;inset:0;pointer-events:none}
+section{position:absolute;left:7%;width:47%;top:38%;transform:translateY(-50%);opacity:0;will-change:translate,opacity}
+section:nth-child(even){left:46%}
+.date{color:#b1c9ff;display:flex;align-items:center;gap:14px;font-variant-numeric:tabular-nums}
+.date:before{content:"";display:block;width:32px;height:1px;background:currentColor}
+h1{margin:clamp(12px,2svh,24px) 0 clamp(18px,3svh,32px);font:normal min(5.5vw,8.4svh)/1.04 Georgia,serif;letter-spacing:-.04em;text-wrap:balance}
+i{color:var(--blue)}
+p{color:#e0e8fa;font:clamp(16px,1.32vw,21px)/1.5 Arial;margin:0;max-width:44ch;text-wrap:pretty}
+section:last-child{text-align:center;left:8%;width:84%;top:25%}
+section:last-child h1{font-size:min(6.8vw,9.4svh);margin-top:0}
+section:last-child p{margin:auto;max-width:56ch;text-wrap:balance}
+footer{bottom:4svh;display:block}
+#controls{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+#count{color:var(--blue)}
+#next{font-size:14px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);position:relative;--progress:0%}
+nav:before,nav:after{content:"";height:1px;position:absolute;left:0;top:0;background:#415179;width:100%;pointer-events:none}
+nav:after{background:#c0d4ff;width:var(--progress);box-shadow:0 0 8px #789bff}
+nav button{position:relative;text-align:left;padding:16px 0 0;display:flex;align-items:center;gap:1.6vw;color:#a7b3cf}
+nav button:before{content:"";position:absolute;width:7px;height:7px;left:0;top:-4px;border:1px solid #8695b7;border-radius:50%;background:#060916;z-index:1}
+nav button[aria-current],nav button:hover,nav.complete button{color:white}
+nav button[aria-current]:before,nav.complete button:before{background:white;box-shadow:0 0 14px 3px #658cff}
+nav time{font:14px monospace}
+nav img{height:clamp(22px,2.2vw,34px);width:auto;filter:brightness(0) invert(1);opacity:.52}
+nav button:is(:hover,[aria-current]) img,nav.complete img{opacity:1}
+.brand{display:flex;width:min(6.5vw,100px);height:30px;align-items:center;overflow:hidden;mix-blend-mode:screen}
+.brand img{width:100%;height:auto;transform:translateY(-45%) scale(1.6);clip-path:inset(68% 18% 17%);filter:grayscale(1) contrast(3)}
+nav button:last-child img{width:min(8.6vw,135px);object-fit:contain}
+@media(max-width:720px) and (min-height:511px),(max-aspect-ratio:1/1){
+ header span,.date,#count{font-size:10px}
+ #next{font-size:12px}
+ section,section:nth-child(even),section:last-child{top:12%;left:7%;width:86%;transform:none;text-align:left}
+ h1{font-size:min(9vw,5svh);margin:1.4svh 0 1.8svh}
+ section:last-child h1{font-size:min(8.2vw,5.6svh)}
+ section:last-child p{margin:0}
+ p{font-size:clamp(14px,2svh,18px);line-height:1.4}
+ nav button{align-items:start;flex-direction:column;gap:8px;padding-top:10px}
+ nav img{height:24px;max-width:19vw;object-fit:contain}
+ .brand,nav button:last-child img{width:18vw;height:24px}
+ footer{bottom:3svh}
+}
+@media(max-height:510px) and (orientation:landscape){
+ section,section:nth-child(even){top:38%}h1{font-size:8svh;margin:6px 0 9px}p{font-size:3.5svh}
+ #controls{margin-bottom:8px}nav button{padding-top:8px}nav img{height:18px}
+ section:last-child{top:28%}
+}
+nav button{min-height:44px}
+nav button img{opacity:.74}
+nav button[aria-current] time{font-weight:bold;text-decoration:underline;text-underline-offset:4px}
+nav button[aria-current]:before{transform:scale(1.35)}
+nav.complete{visibility:hidden}
+#employers{margin:0 0 12px;font:12px ui-monospace,monospace;color:#becdfa;letter-spacing:.08em}
+footer:has(nav.complete) #employers{visibility:hidden}
+@media(max-width:720px) and (min-height:511px),(max-aspect-ratio:1/1){
+  #employers,.date{font-size:11px}
+}
+.embedded main{height:100svh}
+.embedded header,.embedded #controls,.embedded #traveller{display:none}
+.embedded footer{bottom:12svh}
+.embedded section:last-child{top:26%}
+@media(max-width:720px) and (min-height:511px),(max-aspect-ratio:1/1){
+ .embedded section,.embedded section:last-child{top:12%}
+ .embedded footer{bottom:max(10svh,67px)}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .embedded section{top:40%}
+ .embedded section:last-child{top:31%}
+ section:last-child h1{font-size:7.3svh;margin:0 0 5px}
+ section:last-child p{max-width:78ch}
+ section h1{font-size:min(5vw,7svh)}
+ section p{font-size:clamp(12px,3.3svh,15px);line-height:1.32}
+ .date,nav time{font-size:11px}
+ .embedded #employers{display:none}
+ .embedded footer{bottom:44px}
+ nav button{min-height:36px;padding:6px 0 0}
+ .brand{height:24px}
+}
+@media(max-height:620px) and (orientation:portrait){
+ .embedded section,.embedded section:last-child{top:13%}
+ .embedded footer{bottom:62px}
+ #employers{margin-bottom:8px}
+ nav button{gap:4px}
+ nav img,.brand,nav button:last-child img{height:20px}
+}
+</style>
+<script>if(new URLSearchParams(location.search).has('embedded'))document.documentElement.classList.add('embedded')</script>
+<main><div id="stage">
+<header><a href="./" aria-label="Raman Namboodiripad home">RN</a><span>My journey</span><a id="work" href="work.html">Work</a></header>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="copy" aria-live="polite" aria-atomic="true">
+<section><div class="date">2017–2018 · Wipro</div><h1>Building <i>software.</i></h1><p>I started my career developing web applications for a government ministry. That’s where I learned how software works, breaks and gets fixed.</p></section>
+<section><div class="date">2021–2022 · Meesho</div><h1>Telling <i>technology stories.</i></h1><p>I wrote stories, designed campaigns and edited videos to bring Meesho’s engineering culture and the people behind its products to life.</p></section>
+<section><div class="date">2023 · Soroco</div><h1>Making technology <i>relatable.</i></h1><p>I moved from telling stories about technology to showing businesses what AI and automation could do for them.</p></section>
+<section><div class="date">2024–Present · Avalara</div><h1>When writing <i>wasn’t enough.</i></h1><p>I came in to improve customer onboarding. I ended up building knowledge systems and AI tools that help teams create content they can trust.</p></section>
+<section><h1>I don’t always know how.<br><i>But I’ll figure it out.</i></h1><p>That’s how I went from writing software to telling stories, designing systems and building with AI.</p></section>
+</div>
+<canvas id="traveller" aria-hidden="true"></canvas>
+<canvas id="front" aria-hidden="true"></canvas>
+<footer>
+<div id="controls"><span id="count">01 / 04</span><button id="next">Next: Meesho</button></div>
+<div id="employers">Where I’ve worked</div>
+<nav aria-label="Where I’ve worked">
+<button><time>2017</time><img src="wipro.svg" alt="Wipro"></button>
+<button><time>2021</time><span class="brand"><img src="meesho.png" alt="Meesho"></span></button>
+<button><time>2023</time><img src="soroco.png" alt="Soroco"></button>
+<button><time>2024</time><img src="avalara.svg" alt="Avalara"></button>
+</nav>
+</footer>
+</div></main>
+<script type="module" src="timeline.js?v=path5"></script>
+</html>

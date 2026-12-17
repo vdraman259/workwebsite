@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+ <defs>
+  <linearGradient id="sky" x2=".2" y2="1"><stop stop-color="#17171c"/><stop offset=".32" stop-color="#40423a"/><stop offset=".62" stop-color="#c7db61"/><stop offset="1" stop-color="#ffffc1"/></linearGradient>
+  <linearGradient id="ray" x2=".3" y2="1"><stop stop-color="#ffffdf"/><stop offset="1" stop-color="#caff22" stop-opacity=".34"/></linearGradient>
+  <filter id="grain"><feTurbulence baseFrequency=".68" numOctaves="3"/></filter>
+  <path id="cone" d="M404 207L6 500H424Z"/>
+  <clipPath id="lit"><use href="#cone"/></clipPath>
+  <g id="trails" stroke-width="4" fill="none">
+   <path d="M-10 386H114L179 449H296L377 366H610M-10 420H88L178 507H395L476 422H610M40 570L186 424H266L354 336H488L555 268H610"/>
+   <g fill="currentColor"><circle cx="179" cy="449" r="8"/><circle cx="296" cy="449" r="8"/><circle cx="354" cy="336" r="8"/><circle cx="186" cy="424" r="8"/><circle cx="377" cy="366" r="8"/></g>
+  </g>
+ </defs>
+ <path fill="url(#sky)" d="M0 0H600V600H0Z"/>
+  <path fill="#646b44" d="M0 345L106 240 242 365 319 298 459 373 600 218V600H0Z"/>
+  <path fill="#3c4134" d="M0 289L120 375 166 324 261 386 349 307 437 362 574 253 600 300V600H0Z"/>
+  <path fill="#222329" d="M0 352L161 411 323 345 459 402 600 299V600H0Z"/>
+  <use href="#trails" color="#505344" stroke="#505344"/>
+ <use href="#cone" fill="url(#ray)"/>
+  <use href="#trails" clip-path="url(#lit)" color="#ffffff" stroke="#edff93"/>
+ <path fill="#fffddc" d="M404 163Q409 205 451 207Q407 211 404 256Q400 211 358 207Q400 204 404 163"/>
+ <path fill="#111116" d="M0 450L133 485 272 531 422 464 600 423V600H0Z"/>
+ <path filter="url(#grain)" opacity=".2" d="M0 0H600V600H0Z"/>
+  <g text-anchor="middle" fill="#fffef1" font-family="Georgia,serif">
+  <text x="300" y="88" font-size="63" letter-spacing="-2">Making complex</text>
+  <text x="300" y="158" fill="#e2ff7e" font-size="53" font-style="italic" letter-spacing="-2">technology accessible</text>
+  <text x="300" y="542" font-family="Arial" font-size="38" font-weight="bold">Soroco<tspan x="300" dy="36" font-size="32" font-weight="normal">Content strategy</tspan></text>
+ </g>
+</svg>

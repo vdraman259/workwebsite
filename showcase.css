@@ -1,0 +1,56 @@
+.finale{left:5%;top:16%;width:90%;text-align:center}
+.finale h1{font-size:min(3.4vw,4.8svh,58px);line-height:1.06}
+#previews{position:absolute;z-index:2;inset:22% 6% 10%}
+#previews:not([hidden]){display:grid;grid-template-rows:minmax(0,1fr) auto;gap:1.6svh;justify-items:center}
+.poster-frame{width:100%;container-type:size;display:grid;place-items:center}
+.projects{--gap:clamp(6px,1.15svh,14px);display:grid;width:min(100%,calc(150cqh + var(--gap)/2));position:relative;perspective:1600px;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.projects>*{aspect-ratio:1;width:100%}
+.projects::before{content:'';pointer-events:none;position:absolute;inset:-18%;background:radial-gradient(ellipse,#637dd747,transparent 70%)}
+.projects>*{position:relative;overflow:hidden;border-radius:clamp(7px,1.3svh,16px);text-align:left;container-type:inline-size;isolation:isolate;color:white;box-shadow:0 8px 22px #0004;transform:rotateY(var(--angle,0deg))}
+.projects>:nth-child(3n+1){--angle:2deg}
+.projects>:nth-child(3n){--angle:-2deg}
+@media(prefers-reduced-motion:no-preference){
+ .projects>*{animation:poster-float 6s ease-in-out infinite alternate}
+ .projects>:nth-child(2n){animation-delay:-4s}
+ .projects>:nth-child(3n){animation-delay:-2s}
+ #stage.paused .projects>*{animation-play-state:paused}
+ @keyframes poster-float{from{translate:0 -1.5px}to{translate:0 1.5px}}
+}
+.projects>*:is(:hover,:focus-visible){outline:2px solid #c6d6ff;outline-offset:2px}
+.projects img:not([hidden]),.projects>*>span[aria-hidden]{position:absolute;display:block;inset:0;width:100%;height:100%;pointer-events:none}
+#previews:focus{outline:none}
+.projects .summary{position:absolute;inset:0;z-index:1;pointer-events:none;display:flex;flex-direction:column;justify-content:flex-end;padding:8%;background:linear-gradient(#05091a55,#05091afc 70%);color:white;font:clamp(14px,7.2cqw,22px)/1.3 Arial;opacity:0}
+.summary::after{content:"Explore case study";color:#bfd4ff;text-decoration:underline;text-underline-offset:3px;margin-top:.85em;font-size:.87em}
+.automation .summary::after{content:"See the workflow"}
+@media(hover:hover) and (min-width:761px) and (min-height:641px){
+ @container (min-width:174px){
+  .highlight .summary{opacity:1}
+ }
+ .projects:has(.highlight)>:not(.highlight){filter:brightness(.73)}
+}
+@media(prefers-reduced-motion:no-preference){
+ #stage:not(.paused) .projects>*{transition:filter .22s}
+ #stage:not(.paused) .summary{transition:opacity .2s}
+}
+#project-preview a{color:#bfd4ff;text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:12px 0}
+#previews dialog form{text-align:right}
+body:has(#previews dialog[open]){overflow:hidden}
+#allWork,#previews dialog button{display:inline-block;padding:10px 0;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#a8bbf9}
+#previews dialog{margin:auto;width:min(440px,90vw);padding:clamp(18px,4vw,36px);background:#121b38;color:white;border:1px solid #526392;border-radius:16px}
+#previews dialog::backdrop{background:#050919d9}
+#previews h2{font:normal 30px Georgia;margin:0}
+#previews dialog p,#previews ol{font:16px/1.45 Arial;margin:18px 0}
+#previews ol{padding-left:20px}
+@media(max-aspect-ratio:1/1){
+ .finale{width:70%;top:16%;text-align:left}
+ .finale h1{font-size:min(6.5vw,3.7svh)}
+ #previews{top:24%}
+ .projects{width:min(100%,calc((200cqh - var(--gap))/3));grid-template-columns:repeat(2,1fr)}
+ .projects>:nth-child(odd){--angle:2deg}
+ .projects>:nth-child(even){--angle:-2deg}
+}
+@media(max-height:600px){
+ .finale{top:18%}
+ #previews{top:25%;bottom:12%;gap:4px}
+ #allWork{font-size:14px;padding:6px}
+}

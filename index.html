@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raman Namboodiripad · Content strategy &amp; applied AI</title>
+<script>
+const workURL=['heyraman.com','www.heyraman.com'].includes(location.hostname)?'https://work.heyraman.com/':'work.html'
+if(location.hostname==='work.heyraman.com'||/^#(onboarding|ai-editor|knowledge-architecture|process-mining|engineering-stories|buyer-research)$/.test(location.hash))location.replace(workURL+location.search+location.hash)
+</script>
+<style>
+*{box-sizing:border-box}
+body{background:#080a13;color:#f5f5f3;margin:0;font:16px Arial,sans-serif}
+::selection{background:#304cff}
+a,button{color:inherit;text-decoration:none;font:inherit;background:none;border:none;padding:0;cursor:pointer}
+a:hover,button:hover{color:#96b4ff}
+:focus-visible{outline:2px solid #9ebaff;outline-offset:6px}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:26px}
+header,footer{position:fixed;left:5vw;right:5vw;z-index:3;font-size:15px}
+header{top:4vh}footer{bottom:4vh}
+.name{font-size:19px;letter-spacing:-.035em;font-weight:bold}
+.name span{display:inline-block;vertical-align:bottom;white-space:nowrap}
+.name b{display:inline-block;vertical-align:bottom;overflow:hidden;max-width:7em}
+.name span:first-child b{max-width:3em}
+.name.compact span b{max-width:0;opacity:0}
+header nav>*{position:relative;line-height:1.5}
+header nav span{display:block;overflow:hidden}
+header nav b{display:block;position:relative;font-weight:400}
+header nav>*::after{content:"";position:absolute;inset:auto 0 -3px;height:1px;background:#adc3ff;transform:scaleX(0)}
+header nav [aria-current]::after{transform:scaleX(1)}
+@media(prefers-reduced-motion:no-preference){
+ .name b{transition:max-width .38s cubic-bezier(.65,0,.25,1),opacity .25s}
+ header nav b,header nav>*::after{transition:transform .3s cubic-bezier(.3,.7,.2,1)}
+ header nav b::after{content:attr(data-label);position:absolute;top:100%;left:0;color:#96b4ff}
+ header nav :is(a,button):is(:hover,:focus-visible) b{transform:translateY(-100%)}
+}
+main{height:730svh}
+#flight{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;pointer-events:none}
+#stage canvas{z-index:1}
+#stage article,#still{z-index:2}
+#stage.flying article.career{display:none}
+#stage{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(ellipse at 74% 47%,#182149 0,#0b1023 33%,#070910 72%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#meteor{position:absolute;pointer-events:none;opacity:0;width:clamp(64px,9vw,140px);height:1px;background:linear-gradient(90deg,#f4f8ff,#91baff80 24%,transparent);transform-origin:left;filter:drop-shadow(0 0 3px #8abaff)}
+#meteor::before{content:"";position:absolute;top:-1px;width:3px;height:3px;border-radius:50%;background:white}
+article{position:absolute;top:49%;left:7%;transform:translateY(-50%);width:43%}
+h1{font:400 clamp(39px,5.35vw,90px)/1 Georgia,serif;letter-spacing:-.04em;margin:0;text-wrap:balance}
+i{color:#92afff}
+p{font:clamp(16px,1.4vw,21px)/1.5 Arial;color:#c2c8dd;max-width:36ch;margin:28px 0}
+article a{display:inline-block;padding-bottom:7px;border-bottom:1px solid #8faeff}
+.intro h1{font-size:min(4.55vw,8svh,82px);line-height:1.02}
+.intro p:first-of-type{margin-bottom:6px;color:inherit}
+.intro p+p{margin-top:0;max-width:40ch}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes settle{from{opacity:.35;translate:0 5px}}
+ .intro:not(.enter)>*{animation:settle .44s ease-out backwards}
+ .intro:not(.enter)>p{animation-delay:.08s}
+ .intro:not(.enter)>p+p{animation-delay:.14s}
+ .intro:not(.enter)>:is(a,button){animation-delay:.21s}
+ .intro a,header nav>*{transition:color .2s,transform .22s ease-out}
+ .intro :is(a,button):is(:hover,:focus-visible){transform:translateY(-2px)}
+ .intro a{position:relative}
+ .intro a::after{content:"";position:absolute;inset:auto 0 -1px;height:1px;background:white;transform:scaleX(0);transform-origin:left;transition:transform .32s}
+ .intro a:is(:hover,:focus-visible)::after{transform:scaleX(1)}
+ #steps button::after{transition:background .3s,transform .3s}
+ #steps button:hover::after{transform:translateY(-2px)}
+}
+@media(max-width:680px) and (min-height:511px){
+ .intro h1{font-size:min(8.9vw,4.6svh)}
+ .intro{font-size:14px;top:68%}
+}
+#next{display:flex;align-items:center;gap:12px;min-height:40px}
+#next[hidden]{visibility:hidden}
+#steps{gap:5px}
+body:has(#journey[aria-current]) #steps{visibility:hidden}
+#steps button{width:34px;height:36px;position:relative}
+#steps button:after{content:'';display:block;height:2px;background:#475067}
+#steps button[aria-current=true]:after{background:#afc6ff}
+#steps button:hover:after{background:#fff}
+@media(max-width:680px){
+ header,footer{font-size:13px;left:6%;right:6%}nav{gap:14px}.name{font-size:15px;max-width:125px}
+ article{left:7%;width:87%;top:69%}
+  h1{font-size:min(10vw,5.5svh)}p{font-size:min(4vw,2.15svh);margin:14px 0}
+ #stage{background:radial-gradient(ellipse at 50% 27%,#1b2650,#080a13 52%)}
+ #steps button{width:21px}
+}
+#still{position:absolute;top:49%;left:74%;transform:translate(-50%,-50%);width:39%;font:italic 32px Georgia;text-align:center;color:#adc1ff}
+#still svg{width:100%;max-height:37vh;display:block}
+@media(max-width:680px){#still{top:27%;left:50%;width:72%;font-size:22px}article a{font-size:14px}}
+@media(max-height:510px){article{top:49%;width:46%;left:5%}h1{font-size:7vh}p{font-size:3.5vh;line-height:1.3;margin:10px 0}#still{left:75%;top:45%;width:38%}footer{bottom:1vh}}
+@media(max-width:370px){header nav{gap:9px}.name{font-size:13px;max-width:105px}}
+.career h1{font-size:min(4.2vw,7svh,76px)}
+.career p{margin:18px 0 28px}
+#companies{display:flex;align-items:center;gap:clamp(10px,2vw,32px);height:50px}
+#companies button{display:grid;place-items:center;opacity:.32;min-height:44px}
+#companies button:is(:hover,:focus-visible,[aria-current]),#companies.complete button{opacity:1}
+#companies img{display:block;max-width:9vw;height:clamp(28px,3.3vw,48px);object-fit:contain;filter:brightness(0) invert(1)}
+#companies button:nth-child(2){overflow:hidden;width:8vw;max-width:115px;mix-blend-mode:screen;max-height:46px;display:flex;align-items:center}
+#companies button:nth-child(2) img{width:100%;height:auto;transform:translateY(-45%) scale(1.6);clip-path:inset(68% 18% 17%);filter:grayscale(1) contrast(3)}
+#companies button:nth-child(3) img{height:clamp(27px,2.6vw,38px)}
+#sentence{font:normal min(2.7vw,4.6svh,46px)/1.12 Georgia;letter-spacing:-.025em;margin-top:18px;min-height:2.3em;text-wrap:balance}
+@media(prefers-reduced-motion:no-preference){#companies button{transition:opacity .35s,transform .45s}#companies button[aria-current]{transform:translateY(-4px)}}
+@media(max-width:680px) and (min-height:511px){
+ .career h1{font-size:min(8vw,4.5svh)}
+ .career p{margin:10px 0}
+ #companies{gap:5vw;height:44px}
+ #companies img{max-width:18vw}
+ #companies button:nth-child(2){width:17vw}
+ #sentence{font-size:min(6vw,3.3svh);margin-top:8px}
+}
+@media(max-height:510px){.career p{margin:7px 0}#sentence{margin-top:6px}}
+header nav>*{padding:9px 0}
+header nav>*::after{bottom:5px}
+@media(max-width:760px){
+ header{gap:8px;left:4vw;right:4vw}
+ header nav{gap:clamp(7px,2.7vw,18px);white-space:nowrap;font-size:clamp(11px,3.3vw,14px)}
+ .name span b{display:none}
+}
+#playback{display:flex;align-items:center;gap:12px;position:absolute;left:50%;transform:translateX(-50%)}
+#music,#motion{min-height:40px;white-space:nowrap}
+#motion{width:36px;display:grid;place-items:center}
+#motion svg{width:16px;height:16px;fill:currentColor}
+#motion[aria-pressed=true] .pause,#motion[aria-pressed=false] .play{display:none}
+#music[aria-pressed=true]{color:#afc6ff}
+@media(max-width:800px){
+ footer{gap:6px;left:4vw;right:4vw}
+ #playback{position:static;transform:none;gap:3px}
+ #steps{gap:2px}
+ #steps button{width:clamp(12px,3.8vw,26px)}
+ #next{max-width:28vw;text-align:left}
+}
+@media(max-width:520px){
+ footer{bottom:max(1.5svh,env(safe-area-inset-bottom))}
+ #steps{gap:0}
+ #steps button{width:24px;padding:0 2px}
+ #playback{gap:0}
+ #motion{width:28px}
+ #music{font-size:12px}
+ #next{max-width:23vw}
+}
+@media(max-width:360px){
+ #steps button{width:20px}
+ footer{left:3vw;right:3vw;gap:3px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ header{top:1svh}
+ footer{bottom:0;font-size:13px}
+}
+</style>
+<link rel="stylesheet" href="showcase.css?v=selected">
+<header><a href="./" class="name" aria-label="Raman Namboodiripad"><span>R<b>aman&nbsp;</b></span><span>N<b>amboodiripad</b></span></a><nav aria-label="Main">
+<button id="home" aria-label="Home"><span><b data-label="Home">Home</b></span></button>
+<button id="journey" aria-label="My path"><span><b data-label="My path">My path</b></span></button>
+<button id="work" aria-label="Selected work"><span><b data-label="Selected work">Selected work</b></span></button>
+<a id="contact" href="https://x.com/r_namboodiripad" aria-label="Contact on X"><span><b data-label="Contact">Contact</b></span></a>
+</nav></header>
+<main><div id="stage">
+<iframe id="flight" title="Career timeline" src="timeline.html?embedded&v=path5" inert></iframe>
+<span id="meteor" aria-hidden="true"></span>
+<article class="intro">
+<h1>Some problems need better words.<br><i>Others need better systems.</i></h1>
+<p>I’m Raman. I work with both.</p>
+<p>I write stories about technology, design digital experiences and build AI tools that help teams create, organize and share knowledge.</p>
+<a href="#selected-work">Explore my work</a>
+</article>
+<div id="previews" role="region" aria-label="Selected work" tabindex="-1" hidden>
+<div class="poster-frame">
+<div class="projects">
+ <a class="editor" href="#ai-editor">
+  <img src="proof/sky.svg" alt="AI agents for marketing teams — Avalara · Applied AI">
+  <span class="summary" id="editor-summary">I built Glean agents to review marketing copy, flag factual changes and route incoming requests.</span>
+ </a>
+ <a class="stories" href="#engineering-stories">
+  <img src="proof/stories.svg" alt="Building a tech employer brand — Meesho · Employer branding">
+  <span class="summary" id="stories-summary">I helped Meesho showcase its engineering culture through stories, campaigns, videos and developer communities.</span>
+ </a>
+ <a class="knowledge" href="#knowledge-architecture">
+  <img src="proof/knowledge.svg" alt="Seven products, one knowledge hub — Avalara · Knowledge management">
+  <span class="summary" id="knowledge-summary">I brought onboarding content into one searchable hub, with clear ownership and publishing status.</span>
+ </a>
+ <button class="automation" aria-haspopup="dialog">
+  <img src="proof/islands.svg" alt="One brief, three AI agents — Avalara · AI automation">
+  <span class="summary" id="automation-summary">I co-built Axiom AI using n8n to turn campaign briefs into drafts for multiple channels.</span>
+ </button>
+ <a class="soroco" href="#process-mining">
+  <img src="proof/mining.svg" alt="Making complex technology accessible — Soroco · Content strategy">
+  <span class="summary" id="mining-summary">I shaped how Soroco explained its technology through articles, website experiences and campaigns.</span>
+ </a>
+ <a class="journeys" href="#onboarding">
+  <img src="proof/journey.svg" alt="Redesigning customer onboarding — Avalara · Customer experience">
+  <span class="summary" id="journey-summary">I mapped ten customer journeys and rewrote emails to match the actual product experience.</span>
+ </a>
+</div>
+</div>
+<dialog aria-labelledby="project-title">
+ <div id="project-preview">
+  <h2 id="project-title"></h2>
+  <p></p>
+  <a>Explore case study</a>
+ </div>
+ <div id="pilot">
+ <h2 id="pilot-title">One brief, three AI agents</h2>
+ <p>I co-built and piloted Axiom AI in n8n at Avalara. I wrote the prompts and designed how the first agent picked a campaign theme.</p>
+  <ol><li>Choose a proven theme for the brief.</li><li>Apply approved product messaging.</li><li>Draft copy for each channel.</li></ol>
+ </div>
+ <form method="dialog"><button>Close</button></form>
+</dialog>
+<div class="actions"><a id="allWork" href="work.html">Explore all work</a></div>
+</div>
+<div id="still" hidden></div>
+</div></main>
+<footer><button id="next">Scroll to explore</button>
+<div id="playback">
+<button id="music" aria-pressed="false">♫ Sound off</button>
+<button id="motion" aria-label="Pause animation" aria-pressed="false" title="Pause animation">
+<svg viewBox="0 0 16 16" aria-hidden="true"><path class="pause" d="M3 2h3v12H3zM10 2h3v12h-3z"/><path class="play" d="M3 1l11 7-11 7z"/></svg>
+</button></div>
+<nav id="steps" aria-label="Story"></nav></footer>
+<script type="module" src="story.js?v=selected"></script>
+</html>

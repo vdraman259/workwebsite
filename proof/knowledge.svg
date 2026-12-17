@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#002d28"/><stop offset=".3" stop-color="#00644a"/><stop offset=".55" stop-color="#46c183"/><stop offset=".8" stop-color="#cbf393"/></linearGradient>
+  <radialGradient id="gold"><stop stop-color="#ffffae"/><stop offset="1" stop-color="#ffb142" stop-opacity="0"/></radialGradient>
+  <pattern id="books" width="56" height="30" patternUnits="userSpaceOnUse">
+   <path fill="#0d3031" d="M0 0h56v30H0Z"/>
+   <path fill="#589285" d="M3 4h6v22H3zM23 7h4v19h-4zM39 2h6v24h-6z"/>
+   <path fill="#ceb372" d="M11 8h3v18h-3zM29 4h5v22h-5zM48 8h3v18h-3z"/>
+   <path stroke="#78b099" d="M0 27h56"/>
+  </pattern>
+  <filter id="grain"><feTurbulence baseFrequency=".6" numOctaves="3"/></filter>
+  <g id="cliff">
+   <path fill="#124347" d="M0 184L68 243 117 230 156 304 205 348 235 458 0 524Z"/>
+   <path fill="url(#books)" d="M0 247H58V277H113V307H169V367H225V459H0Z"/>
+   <path stroke="#092c31" stroke-width="7" d="M57 248V455M113 278V455M169 310V461"/>
+   <path fill="#08252b" d="M0 385L55 410 155 437 266 467 300 535 0 540Z"/>
+  </g>
+ </defs>
+ <path fill="url(#sky)" d="M0 0H600V600H0Z"/>
+ <circle cx="300" cy="318" r="93" fill="#ffe9a1"/>
+ <path fill="#23a172" d="M0 328L173 242 260 356 365 249 403 295 475 226 600 342V600H0Z"/>
+ <path fill="#00644e" d="M0 244L190 282 300 395 424 303 600 222V600H0Z"/>
+ <use href="#cliff"/><use href="#cliff" transform="translate(600 0) scale(-1 1)"/>
+ <path fill="#102d31" d="M0 499L211 451 240 421V381a60 60 0 0 1 120 0V421L396 451 600 501V600H0Z"/>
+ <path fill="#ffdf8c" d="M272 432V383a28 28 0 0 1 56 0V432Z"/>
+ <path fill="#fffbbe" d="M280 432V389a20 20 0 0 1 40 0V432Z"/>
+ <path fill="#35716a" d="M272 426H328L410 525H190Z"/>
+ <path stroke="#e8c27a" stroke-width="4" d="M266 432H334M259 440H341M249 451H351M238 464H362M224 481H376M205 502H395"/>
+ <path fill="#071f28" d="M0 448L300 522 600 448V600H0Z"/>
+ <g id="lanterns" fill="url(#gold)">
+  <circle cx="85" cy="311" r="38"/><circle cx="459" cy="378" r="35"/>
+  <circle cx="514" cy="306" r="40"/><circle cx="132" cy="377" r="33"/>
+ </g>
+ <circle id="door" fill="url(#gold)" cx="300" cy="397" r="108" opacity=".5"/>
+ <path filter="url(#grain)" opacity=".18" d="M0 0H600V600H0Z"/>
+ <g text-anchor="middle" fill="#fff5d4" font-family="Georgia,serif">
+  <text x="300" y="94" font-size="72" letter-spacing="-3">Seven products</text>
+  <text x="300" y="165" font-size="61" letter-spacing="-2" font-style="italic">One knowledge hub</text>
+  <text x="300" y="542" font-family="Arial" font-size="38" font-weight="bold">Avalara<tspan x="300" dy="36" font-size="32" font-weight="normal">Knowledge management</tspan></text>
+ </g>
+</svg>

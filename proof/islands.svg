@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f1e5ff"/><stop offset=".34" stop-color="#c5a4ff"/><stop offset=".71" stop-color="#8851eb"/><stop offset="1" stop-color="#36107a"/></linearGradient>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3"/></filter>
+  <g id="island">
+   <path fill="#332055" d="M-105 0L-72 47-59 36-31 80-21 62 1 120 21 69 38 78 57 41 72 49 105 0Z"/>
+   <path fill="#593383" d="M-105 0L-72 47-59 36-70 0-31 80-21 62-32 0 1 120 14 0Z"/>
+   <ellipse rx="105" ry="19" fill="#89ffe2"/>
+   <path fill="#3c235e" d="M-76 0L-57-52-38 0M-53 4L-34-72-15 4M38 0L56-61 75 0Z"/>
+   <circle cy="-35" r="33" fill="#caffed"/>
+   <path fill="#402662" d="M-15 4V-28Q0-49 15-28V4Z"/>
+   <path fill="#fff9d4" d="M-8 4V-23Q0-35 8-23V4Z"/>
+  </g>
+ </defs>
+ <path fill="url(#sky)" d="M0 0H600V600H0Z"/>
+ <path fill="#ffd6df" opacity=".85" d="M80 204l3 13 13 3-13 3-3 13-3-13-13-3 13-3zM495 175l2 9 10 2-10 2-2 10-2-10-10-2 10-2zM355 407l3 11 11 3-11 3-3 11-3-11-11-3 11-3z"/>
+  <path fill="#e6d9ff" d="M0 289Q80 267 104 297Q181 301 187 313H0ZM600 236Q569 216 530 254Q475 243 420 266H600Z"/>
+  <path fill="#6234bf" d="M0 399L129 442 211 399 312 468 461 405 600 444V600H0Z"/>
+ <use href="#island" transform="translate(300 283) scale(.92)"/>
+ <use href="#island" transform="translate(100 388) scale(.74)"/>
+ <use href="#island" transform="translate(500 367) scale(.8)"/>
+  <g stroke="#92ffec" fill="none" stroke-width="3">
+  <path id="forward" d="M100 388Q204 405 300 283Q401 390 500 367"/>
+  <path id="return" d="M500 367Q305 516 100 388" stroke-dasharray="5 8"/>
+ </g>
+ <g id="signals" fill="#fff"><circle transform="translate(202 370)" r="7"/><circle transform="translate(408 355)" r="7"/><circle transform="translate(300 446)" r="6"/></g>
+ <path fill="#4c306e" d="M0 445L130 496 262 465 403 497 600 421V600H0Z"/>
+ <path fill="#211839" d="M0 498Q100 464 269 513T600 475V600H0Z"/>
+ <path filter="url(#grain)" opacity=".17" d="M0 0H600V600H0Z"/>
+  <g text-anchor="middle" fill="#23094f" font-family="Georgia,serif">
+  <text x="300" y="95" font-size="78" letter-spacing="-4">One brief</text>
+  <text x="300" y="167" font-size="72" font-style="italic" letter-spacing="-3">Three AI agents</text>
+  <text x="300" y="542" fill="#caffed" font-family="Arial" font-size="38" font-weight="bold">Avalara<tspan x="300" dy="36" font-size="32" font-weight="normal">AI automation</tspan></text>
+ </g>
+</svg>

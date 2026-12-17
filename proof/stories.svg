@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+ <defs>
+  <linearGradient id="dawn" x2=".15" y2="1"><stop stop-color="#ffe0de"/><stop offset=".42" stop-color="#ff91b1"/><stop offset=".76" stop-color="#f43f83"/><stop offset="1" stop-color="#af1a60"/></linearGradient>
+  <linearGradient id="paper"><stop stop-color="#fffad8"/><stop offset=".5" stop-color="#ffba76"/><stop offset="1" stop-color="#fff9d4"/></linearGradient>
+  <pattern id="lights" width="14" height="16" patternUnits="userSpaceOnUse"><path fill="#ffbc6e" d="M2 2h4v8H2z"/></pattern>
+  <filter id="grain"><feTurbulence baseFrequency=".66" numOctaves="3" stitchTiles="stitch"/></filter>
+ </defs>
+ <path fill="url(#dawn)" d="M0 0H600V600H0z"/>
+ <circle cx="295" cy="344" r="128" fill="#fff5b1"/>
+ <path fill="#ec4478" d="M0 377L100 317 157 350 242 280 355 332 492 286 600 358V600H0Z"/>
+ <path fill="#b51f61" d="M0 328L157 399 303 330 450 378 600 321V600H0Z"/>
+ <path fill="#692e51" d="M0 382Q110 360 260 448Q410 336 600 379V600H0Z"/>
+ <path fill="#231932" d="M0 443Q155 405 300 463Q462 401 600 449V600H0Z"/>
+ <path fill="#e87561" d="M34 454Q165 441 300 481Q435 441 566 454L548 490Q423 480 300 516Q177 480 52 490Z"/>
+ <path fill="url(#paper)" d="M36 456Q175 414 300 466Q425 414 564 456L546 481Q409 473 300 507Q191 473 54 481Z"/>
+ <path id="pages" fill="url(#paper)" d="M63 380Q212 347 300 450Q402 346 537 380L560 456Q419 421 300 492Q181 421 40 456Z"/>
+ <path fill="#da7455" d="M297 450l3 42 4-45z"/>
+ <path id="city" fill="#372142" d="M126 376V319H162V360H181V292L213 265V355H233V304H263V256H281V220H302V254H320V375H337V288H372V351H396V308H426V363H442V334H471V378Q370 375 300 448Q219 375 126 376"/>
+ <g fill="url(#lights)" id="windows">
+  <path d="M134 330h24v43h-24zM343 295h24v87h-24z"/>
+  <path d="M188 301h20v73h-20zM401 315h22v58h-22z"/>
+  <path d="M271 264h42v128h-42z"/>
+ </g>
+ <path stroke="#372142" stroke-width="4" d="M292 226V193M353 288V262"/>
+ <path id="birds" fill="none" stroke="#622c45" stroke-width="3" d="M87 257q13-2 22 8 6-15 20-16M392 228q10-4 18 5 4-10 16-13M440 262q9-3 17 4 5-10 14-10"/>
+ <path filter="url(#grain)" opacity=".18" d="M0 0H600V600H0z"/>
+ <g text-anchor="middle" font-family="Georgia,serif" fill="#361c37">
+  <text x="300" y="90" font-size="72" letter-spacing="-3">Building a</text>
+  <text x="300" y="162" font-size="56" font-style="italic" letter-spacing="-2">tech employer brand</text>
+  <text x="300" y="542" fill="#fff3d6" font-family="Arial" font-size="38" font-weight="bold">Meesho<tspan x="300" dy="36" font-size="32" font-weight="normal">Employer branding</tspan></text>
+ </g>
+</svg>

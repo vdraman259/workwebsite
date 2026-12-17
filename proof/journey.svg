@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#fff6d2"/><stop offset=".35" stop-color="#ffcf68"/><stop offset=".64" stop-color="#ff8524"/><stop offset="1" stop-color="#c44419"/></linearGradient>
+  <filter id="grain"><feTurbulence baseFrequency=".6" numOctaves="3"/></filter>
+  <g id="trees" fill="#351d2a"><path d="M0 0L12-76 24 0ZM16 0L31-103 45 0ZM42 0L54-57 66 0Z"/></g>
+ </defs>
+ <path fill="url(#sky)" d="M0 0H600V600H0Z"/>
+ <circle cx="346" cy="299" r="92" fill="#fff4b4"/>
+ <path fill="#f86b22" d="M0 231L75 260 123 241 228 308 296 281 364 327 512 222 600 244V600H0Z"/>
+ <path fill="#d34819" d="M0 318Q124 269 299 324T600 290V600H0Z"/>
+ <path fill="#a53523" d="M0 304Q148 374 327 342T600 316V600H0Z"/>
+ <path fill="#692735" d="M0 398Q120 335 291 382T600 346V600H0Z"/>
+ <path fill="#ffe291" d="M347 307C110 318 540 341 315 358S69 403 252 422S521 462 117 545H410C680 427 387 410 252 400S214 379 332 365S443 343 354 328Q282 315 347 307Z"/>
+ <path id="road" fill="none" d="M322 496C546 443 348 422 252 411S142 379 323 361S165 318 347 307"/>
+ <g id="traveller" transform="translate(252 411)" fill="#fff"><circle r="22" opacity=".24"/><circle r="13" opacity=".65"/><circle r="8"/></g>
+ <use href="#trees" transform="translate(56 419) scale(1.1)"/>
+ <use href="#trees" transform="translate(406 356) scale(.47)"/>
+ <use href="#trees" transform="translate(192 348) scale(.34)"/>
+ <use href="#trees" transform="translate(491 467) scale(1.45)"/>
+ <path fill="#281b2a" d="M0 409Q169 498 309 515Q475 426 600 444V600H0Z"/>
+ <path filter="url(#grain)" opacity=".17" d="M0 0H600V600H0Z"/>
+ <g text-anchor="middle" fill="#522436" font-family="Georgia,serif">
+  <text x="300" y="89" font-size="72" letter-spacing="-3">Redesigning</text>
+  <text x="300" y="160" font-size="55" font-style="italic" letter-spacing="-2">customer onboarding</text>
+  <text x="300" y="542" fill="#fff6d9" font-family="Arial" font-size="38" font-weight="bold">Avalara<tspan x="300" dy="36" font-size="32" font-weight="normal">Customer experience</tspan></text>
+ </g>
+</svg>
