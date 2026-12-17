@@ -22,6 +22,11 @@ jobs:
         with:
           node-version: 20
       - run: npm ci
+      - name: Check public portfolio and exclude local curator
+        run: |
+          node --test
+          test -f work.html
+          test ! -e curate.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
