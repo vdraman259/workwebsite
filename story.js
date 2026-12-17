@@ -12,10 +12,10 @@ const chapters=[
 ]
 const last=chapters.length-1
 const career=[
- ['Wipro','wipro.svg','Building','software.'],
- ['Meesho','meesho.png','Telling','technology stories.'],
- ['Soroco','soroco.png','Making technology','relatable.'],
- ['Avalara','avalara.svg','When writing','wasn’t enough.']
+ ['Wipro','wipro.svg','I built web applications','for a government ministry.'],
+ ['Meesho','meesho.png','Building Meesho’s tech employer brand','through stories and campaigns.'],
+ ['Soroco','soroco.png','Explaining process intelligence','to enterprise buyers.'],
+ ['Avalara','avalara.svg','Building AI agents and knowledge systems','across seven products.']
 ]
 const extra=career.length
 const pathTarget=pathMotion(2,2+extra)
