@@ -180,7 +180,7 @@ header{padding-block:26px}
 @media(max-width:600px){.agent-example{grid-template-columns:1fr}.agent-picker button{font-size:15px;padding:10px 7px}}
 </style>
 <div>
-<header><a href="./" aria-label="Raman Namboodiripad home"><strong>R<span>aman&nbsp;</span>N<span>amboodiripad</span></strong></a><nav><a href="./">Home</a><button id="about">About</button><a data-contact href="mailto:vdraman259@gmail.com">Contact</a><button id="music" aria-pressed="false">♫ Lo-fi</button></nav></header>
+<header><a href="./" aria-label="Raman Namboodiripad home"><strong>R<span>aman&nbsp;</span>N<span>amboodiripad</span></strong></a><nav><a href="./">Home</a><button id="about">About</button><a href="https://www.linkedin.com/in/r-namboodiripad/">LinkedIn</a><a href="mailto:vdraman259@gmail.com">Email</a><button id="music" aria-pressed="false">♫ Lo-fi</button></nav></header>
 <script>if(location.hostname==='work.heyraman.com')document.querySelectorAll('header a').forEach(a=>a.href='https://heyraman.com/')</script>
 <main>
 <section>
@@ -217,7 +217,7 @@ header{padding-block:26px}
 </g>
 </svg></button><figcaption></figcaption><button id="replay">Replay ↻</button></figure>
 </main>
-<footer><span>India · <time></time> IST</span></footer>
+<footer><span>India · <time></time> IST</span><span><a href="mailto:vdraman259@gmail.com">vdraman259@gmail.com</a> · <a href="https://www.linkedin.com/in/r-namboodiripad/">LinkedIn</a></span></footer>
 </div>
 <dialog aria-labelledby="storyTitle"><nav><button id="closeCase">Close ×</button><a data-contact href="mailto:vdraman259@gmail.com">Contact</a></nav><div class="cover"></div><div class="story"><small id="company"></small><article></article></div></dialog>
 <script type="module">
@@ -574,7 +574,7 @@ dialog.oncancel=e=>{e.preventDefault();closePage()}
 $('#closeCase').onclick=closePage
 $('#about').onclick=()=>{
  $('#company').textContent='About'
- $('article').innerHTML=`<h2>Raman Namboodiripad</h2><p>I started out building web applications at Wipro. Eight years in marketing later, I still like to see how the pieces fit together.</p><p>At Avalara, I map customer journeys, write onboarding content and build AI tools for the lifecycle team. Previously, I wrote about engineering at Meesho and process intelligence at Soroco.</p><a href="https://medium.com/@r_namboodiripad">Read my writing ↗</a>`
+ $('article').innerHTML=`<h2>Raman Namboodiripad</h2><p>I started out building web applications at Wipro. Eight years in marketing later, I still like to see how the pieces fit together.</p><p>At Avalara, I map customer journeys, write onboarding content and build AI tools for the lifecycle team. Previously, I wrote about engineering at Meesho and process intelligence at Soroco.</p><p>Wipro → Meesho → Soroco → Avalara · India time (IST)</p><p><a href="mailto:vdraman259@gmail.com">vdraman259@gmail.com</a> · <a href="https://www.linkedin.com/in/r-namboodiripad/">LinkedIn ↗</a></p><a href="https://medium.com/@r_namboodiripad">Read my writing ↗</a>`
  showStory(projects.length)
 }
 function clock(){$('time').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})}
