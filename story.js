@@ -190,7 +190,7 @@ function syncChapter(){
   beat=step
   next.hidden=beat===extra-1
   next.textContent=next.hidden?'':beat===extra?'Selected work':`Next: ${career[beat+1][0]}`
-  const [name,,start,finish]=career[beat]||['Overview','','Selected','work.']
+  const [name,,start,finish]=career[beat]||['Overview','','Software → stories → systems →','AI.']
   const sentence=document.querySelector('#sentence')
   sentence.setAttribute('aria-label',name)
   sentence.innerHTML=`${start} <i>${finish}</i>`
