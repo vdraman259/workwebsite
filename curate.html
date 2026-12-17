@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Portfolio curator · Raman Namboodiripad</title>
+<style>
+*{box-sizing:border-box}
+body{margin:4vw auto;width:min(90%,960px);font:16px/1.5 Arial;color:#202123;background:#fafaf8}
+h1,h2{font:normal clamp(36px,6vw,72px)/1 Georgia;letter-spacing:-.04em;margin:32px 0 16px}
+h2{font-size:28px}
+a,i,button{color:#254fe6}
+main{display:grid;grid-template-columns:1fr 1.25fr;gap:6vw}
+textarea,select,input[type=url]{border:1px solid #bfc9e0;padding:12px;background:white;display:block;width:100%;font:inherit;margin:8px 0 16px;color:inherit}
+button{cursor:pointer;border:1px solid #bfc9e0;padding:8px 12px;background:none;border-radius:22px;font:inherit}
+button:disabled{opacity:.34;cursor:default}
+button:not(:disabled):hover,#analyze{background:#254fe6;color:white}
+.item{display:flex;align-items:center;gap:6px;padding:12px 0;border-top:1px solid #d9dbdc}
+.item label{flex:1}
+small{display:block;color:#585c63;font:13px/1.5 monospace}
+input{accent-color:#254fe6}
+#preview{margin-left:16px}
+@media(max-width:720px){main{display:block}}
+</style>
+<a href="work.html">All work</a>
+<h1>Curate <i>a selection.</i></h1>
+<main>
+<section>
+<h2>What’s the role?</h2>
+<label>Job description<textarea rows="9" id="job" placeholder="Paste the responsibilities and requirements here."></textarea></label>
+<button id="analyze">Suggest projects</button>
+<p><small>Keyword matching runs in this tab. The job description stays out of the link.</small></p>
+<p id="status" role="status"></p>
+</section>
+<section>
+<h2>What should they see?</h2>
+<label>Opening perspective<select id="lens"></select></label>
+<div id="items"></div>
+<h2>Share this selection</h2>
+<small>Anyone with this link can view it and explore the full portfolio.</small>
+<input type="url" aria-label="Portfolio link" id="url" readonly>
+<button id="copy">Copy link</button><a id="preview" target="_blank" rel="noopener">Preview selection</a>
+</section>
+</main>
+<script type="module">
+import {library,views,recommend} from './library.mjs'
+const $=id=>document.getElementById(id)
+const names={creative:'Creative',ai:'AI',systems:'Systems',all:'All work'}
+for(const key of Object.keys(views))$('lens').add(new Option(key.split('-').map(k=>names[k]).join(' + '),key))
+let rows=recommend(''),selected=new Set(views.all[1])
+function share(){
+ const url=new URL('work.html',location.href)
+ const picks=rows.filter(row=>selected.has(row.i)).map(row=>library[row.i].slug)
+ if($('lens').value!=='all')url.searchParams.set('lens',$('lens').value)
+ url.searchParams.set('picks',picks.join(','))
+ $('url').value=picks.length?url.href:''
+ $('copy').disabled=$('preview').hidden=!picks.length
+ $('copy').textContent='Copy link'
+ $('preview').href=url.href
+}
+function render(){
+ $('items').replaceChildren()
+ rows.forEach(({i,hits},n)=>{
+  const item=document.createElement('div')
+  item.className='item'
+  const title=library[i].title
+  item.innerHTML=`<label><input type="checkbox"> ${title}<small>${hits.join(' · ')}</small></label>`
+  const checkbox=item.querySelector('input')
+  checkbox.checked=selected.has(i)
+  checkbox.onchange=()=>{if(checkbox.checked)selected.add(i);else selected.delete(i);share()}
+  for(const d of [-1,1]){
+   const button=document.createElement('button')
+   button.textContent=d<0?'↑':'↓'
+   button.ariaLabel=`Move ${title} ${d<0?'up':'down'}`
+   button.disabled=!rows[n+d]
+   button.onclick=()=>{
+    rows.splice(n+d,0,...rows.splice(n,1))
+    render()
+    $('items').children[n+d].querySelector('input').focus()
+   }
+   item.append(button)
+  }
+  $('items').append(item)
+ })
+ share()
+}
+$('analyze').onclick=()=>{
+ rows=recommend($('job').value)
+ const matches=rows.filter(row=>row.hits.length).slice(0,4)
+ selected=new Set(matches.map(row=>row.i))
+ $('status').textContent=matches.length?`Suggested ${matches.length}. Check the matches and put your strongest example first.`:'No direct matches. Choose projects manually.'
+ render()
+}
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('url').value);$('copy').textContent='Copied!'}
+ catch{$('url').select();$('copy').textContent='Use your copy shortcut'}
+}
+$('lens').onchange=share
+render()
+</script>
+</html>
